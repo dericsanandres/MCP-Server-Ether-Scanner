@@ -174,8 +174,8 @@ class WhaleDetector:
                 chain=self.chain,
             )
 
-        except Exception as e:
-            raise Exception(f"Error analyzing whale on {self.chain}: {str(e)}")
+        except (httpx.HTTPError, ValueError, KeyError, Exception) as e:
+            raise type(e)(f"Error analyzing whale on {self.chain}: {e}") from e
 
     def _calculate_activity_score(self, transactions: List[Dict]) -> float:
         """Calculate activity score based on recent transactions."""

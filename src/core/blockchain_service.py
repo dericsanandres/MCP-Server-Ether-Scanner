@@ -31,7 +31,7 @@ class BlockchainService:
             )
 
         self.rate_limit = rate_limit
-        self._client = httpx.AsyncClient()
+        self._client = httpx.AsyncClient(timeout=30.0)
         self._last_request_time = 0.0
 
     @property
